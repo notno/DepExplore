@@ -1,0 +1,15 @@
+{
+  "name": "dep-explore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lazy-expand dependency graph explorer for the Unreal Engine source tree.",
+  "scripts": {
+    "build": "node build-index.js",
+    "start": "node server.js",
+    "dev": "node build-index.js && node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "fast-glob": "^3.3.2"
+  }
+}

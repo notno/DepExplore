@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DepExplore — Unreal Engine dependency graph</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
+  <script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+</head>
+<body>
+  <header>
+    <h1>DepExplore</h1>
+    <nav class="tabs">
+      <button class="tab active" data-tab="modules">Modules</button>
+      <button class="tab disabled" data-tab="uclass" title="TODO: UClass inheritance">UClasses</button>
+      <button class="tab disabled" data-tab="includes" title="TODO: #include graph">Includes</button>
+    </nav>
+    <div id="meta" class="meta">loading…</div>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <section class="panel">
+        <label for="seedInput">Seed module</label>
+        <div class="input-row">
+          <input id="seedInput" list="moduleList" placeholder="e.g. Core" autocomplete="off" />
+          <button id="seedBtn">Set root</button>
+        </div>
+        <datalist id="moduleList"></datalist>
+        <div class="hint">Click a node to expand its direct dependencies. Click an expanded node to collapse.</div>
+      </section>
+
+      <section class="panel">
+        <div class="legend">
+          <div class="legend-row"><span class="swatch Runtime"></span>Runtime</div>
+          <div class="legend-row"><span class="swatch Editor"></span>Editor</div>
+          <div class="legend-row"><span class="swatch Developer"></span>Developer</div>
+          <div class="legend-row"><span class="swatch Plugin"></span>Plugin</div>
+          <div class="legend-row"><span class="swatch ThirdParty"></span>ThirdParty</div>
+          <div class="legend-row"><span class="swatch Programs"></span>Programs</div>
+          <div class="legend-row"><span class="swatch Other"></span>Other/External</div>
+        </div>
+        <div class="legend edges">
+          <div class="legend-row"><span class="line solid"></span>Public dep (link)</div>
+          <div class="legend-row"><span class="line dashed"></span>Private dep (link)</div>
+          <div class="legend-row"><span class="line dotted"></span>Dynamic (runtime load)</div>
+          <div class="legend-row"><span class="line thin"></span>Include-path only</div>
+        </div>
+      </section>
+
+      <section class="panel" id="detail">
+        <h2>Details</h2>
+        <div id="detailBody" class="dim">select a node…</div>
+      </section>
+
+      <section class="panel">
+        <button id="resetBtn">Reset to seed</button>
+        <button id="relayoutBtn">Re-layout</button>
+      </section>
+    </aside>
+
+    <section id="canvasWrap">
+      <div id="cy"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
